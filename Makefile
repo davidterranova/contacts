@@ -23,6 +23,14 @@ GRPC_SRC_DIR=./internal/adapters/grpc
 build: clean prepare
 	$(BUILD_ENV) $(GOOS) $(GOBUILD) $(BUILD_FLAGS) $(LDFLAGS) -o $(TARGET_DIR)/$(BINARY) .
 
+.PHONY: clean
+clean:
+	rm -rf $(TARGET_DIR)
+
+.PHONY: prepare
+prepare:
+	mkdir -p $(TARGET_DIR)
+
 .PHONY: lint
 lint:
 	$(LINT) run ./...
